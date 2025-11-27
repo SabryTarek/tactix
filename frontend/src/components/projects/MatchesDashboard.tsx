@@ -11,7 +11,7 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -57,6 +57,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { createMatch, deleteMatch, updateMatch } from "@/lib/match/actions";
 import { Project } from "@/types/match";
 import { Badge } from "../ui/badge";
+import { LEAGUES } from "@/constant/leagues";
+import { SearchableSelect } from "./SearchableSelect";
+import { cn } from "@/lib/utils";
 
 interface MatchesDashboardProps {
   initialProjects?: Project[];
@@ -874,6 +877,176 @@ function ProjectCard({
   );
 }
 
+// function CreateProjectDialog({
+//   isOpen,
+//   onOpenChange,
+//   onConfirm,
+// }: {
+//   isOpen: boolean;
+//   onOpenChange: (open: boolean) => void;
+//   onConfirm: (projectData: Omit<Project, "id" | "createdAt">) => void;
+// }) {
+//   const [name, setName] = useState("");
+//   const [description, setDescription] = useState("");
+//   const [teamA, setTeamA] = useState("");
+//   const [teamB, setTeamB] = useState("");
+//   const [result, setResult] = useState("");
+//   const [matchDate, setMatchDate] = useState<Date | undefined>(undefined);
+
+//   const handleSubmit = (e: React.FormEvent) => {
+//     e.preventDefault();
+
+//     const send = () => {
+//       onConfirm({
+//         name: name.trim() || "Untitled Match",
+//         description: description.trim(),
+//         teamA: teamA.trim() || "Team A",
+//         teamB: teamB.trim() || "Team B",
+//         matchResult: result.trim(),
+//         matchDate: matchDate ? matchDate.toISOString() : undefined,
+//       });
+//       // reset
+//       setName("");
+//       setDescription("");
+//       setTeamA("");
+//       setTeamB("");
+//       setResult("");
+//       setMatchDate(undefined);
+//     };
+//     send();
+//   };
+
+//   return (
+//     <Dialog open={isOpen} onOpenChange={onOpenChange}>
+//       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+//         <DialogHeader>
+//           <DialogTitle>Create New Match Analysis</DialogTitle>
+//           <DialogDescription>
+//             Enter the match details to start your analysis.
+//           </DialogDescription>
+//         </DialogHeader>
+//         <form onSubmit={handleSubmit}>
+//           <div className="space-y-4 py-4">
+//             <div className="space-y-2">
+//               <Label htmlFor="name">
+//                 Title <span className="text-destructive-saturated">*</span>
+//               </Label>
+//               <Input
+//                 spellCheck="false"
+//                 id="name"
+//                 value={name}
+//                 onChange={(e) => setName(e.target.value)}
+//                 placeholder="e.g., Champions League Final 2024"
+//                 required
+//               />
+//             </div>
+
+//             <div className="space-y-2">
+//               <Label htmlFor="description">Description</Label>
+//               <Textarea
+//                 spellCheck="false"
+//                 id="description"
+//                 value={description}
+//                 onChange={(e) => setDescription(e.target.value)}
+//                 placeholder="Add notes or context about this match..."
+//                 className="min-h-[80px]"
+//               />
+//             </div>
+
+//             <div className="grid grid-cols-7 gap-4 items-baseline-last justify-items-center">
+//               <div className="space-y-2 col-span-3">
+//                 <Label htmlFor="teamA">
+//                   Team A <span className="text-destructive-saturated">*</span>
+//                 </Label>
+//                 <Input
+//                   spellCheck="false"
+//                   id="teamA"
+//                   value={teamA}
+//                   onChange={(e) => setTeamA(e.target.value)}
+//                   placeholder="Home team"
+//                   required
+//                 />
+//               </div>
+//               <span className="col-span-1 font-mono">VS</span>
+//               <div className="space-y-2 col-span-3">
+//                 <Label htmlFor="teamB">
+//                   Team B <span className="text-destructive-saturated">*</span>
+//                 </Label>
+//                 <Input
+//                   spellCheck="false"
+//                   id="teamB"
+//                   value={teamB}
+//                   onChange={(e) => setTeamB(e.target.value)}
+//                   placeholder="Away team"
+//                   required
+//                 />
+//               </div>
+//             </div>
+
+//             <div className="grid grid-cols-2 gap-4">
+//               <div className="space-y-2">
+//                 <Label htmlFor="result">Result</Label>
+//                 <Input
+//                   spellCheck="false"
+//                   id="result"
+//                   value={result}
+//                   onChange={(e) => setResult(e.target.value)}
+//                   placeholder="e.g., 2-1"
+//                   required
+//                 />
+//               </div>
+//               <div className="space-y-2">
+//                 <Label>Match Date</Label>
+//                 <Popover>
+//                   <PopoverTrigger asChild>
+//                     <Button
+//                       size="lg"
+//                       variant="outline"
+//                       className={`w-full justify-start text-left font-normal ${!matchDate ? "text-muted-foreground" : ""
+//                         }`}
+//                     >
+//                       <CalendarIcon className="mr-2 h-4 w-4" />
+//                       {matchDate ? (
+//                         format(matchDate, "PPP")
+//                       ) : (
+//                         <span>Pick a date</span>
+//                       )}
+//                     </Button>
+//                   </PopoverTrigger>
+//                   <PopoverContent className="w-auto p-0" align="start">
+//                     <Calendar
+//                       mode="single"
+//                       disabled={{ after: new Date() }}
+//                       selected={matchDate}
+//                       onSelect={(d) => setMatchDate(d ?? undefined)}
+//                       captionLayout="dropdown"
+//                       initialFocus
+//                       required
+//                     />
+//                   </PopoverContent>
+//                 </Popover>
+//               </div>
+//             </div>
+//           </div>
+//           <DialogFooter>
+//             <Button
+//               size="sm"
+//               type="button"
+//               variant="outline"
+//               onClick={() => onOpenChange(false)}
+//             >
+//               Cancel
+//             </Button>
+//             <Button size="sm" type="submit">
+//               Create Project
+//             </Button>
+//           </DialogFooter>
+//         </form>
+//       </DialogContent>
+//     </Dialog>
+//   );
+// }
+
 function CreateProjectDialog({
   isOpen,
   onOpenChange,
@@ -881,36 +1054,118 @@ function CreateProjectDialog({
 }: {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirm: (projectData: Omit<Project, "id" | "createdAt">) => void;
+  // Adjust type as per your real Project interface
+  onConfirm: (projectData: any) => void;
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+
+  const [league, setLeague] = useState("");
   const [teamA, setTeamA] = useState("");
   const [teamB, setTeamB] = useState("");
+
+  const [selectedMatchId, setSelectedMatchId] = useState(""); // To track which match ID was picked
+
   const [result, setResult] = useState("");
   const [matchDate, setMatchDate] = useState<Date | undefined>(undefined);
 
+  // 1. Get Selected League Data
+  const selectedLeagueData = useMemo(() =>
+    LEAGUES.find((l) => l.id === league),
+    [league]);
+
+  // 2. Prepare Team List for Dropdown
+  const teamList = useMemo(() => {
+    if (!selectedLeagueData) return [];
+    return Object.entries(selectedLeagueData.teams[0] || {}).map(([name, logo]) => ({
+      id: name,
+      name,
+      logo: logo as string,
+    }));
+  }, [selectedLeagueData]);
+
+  // 3. Find Relevant Matches (If both teams selected)
+  const relevantMatches = useMemo(() => {
+    if (!selectedLeagueData || !teamA || !teamB) return [];
+
+    // Filter for A vs B OR B vs A
+    const matches = (selectedLeagueData.matches || []).filter(m =>
+      (m.teamA === teamA && m.teamB === teamB) ||
+      (m.teamA === teamB && m.teamB === teamA)
+    );
+
+    // MAP TO NEW STRUCTURE
+    return matches.map(m => {
+      const dateFormatted = format(new Date(m.date_time.$date), "MMM d, yyyy");
+      return {
+        id: m._id.$oid,
+        name: `${m.teamA} vs ${m.teamB}`, // Top Line
+        subtitle: `${dateFormatted} • ${m.matchResult}`, // Bottom Line
+        logo: m.teamA_logo, // Left Image
+        secondaryLogo: m.teamB_logo, // Right Image (overlapping)
+        fullData: m
+      };
+    });
+  }, [selectedLeagueData, teamA, teamB]);
+
+  // --- Handlers ---
+
+  // Handle League Change: CLEAR everything else
+  const handleLeagueChange = (val: string) => {
+    setLeague(val);
+    setTeamA("");
+    setTeamB("");
+    setSelectedMatchId("");
+    setResult("");
+    setMatchDate(undefined);
+  };
+
+  // Handle Team Changes: If teams change, clear the specific match selection
+  const handleTeamChange = (isTeamA: boolean, val: string) => {
+    if (isTeamA) setTeamA(val);
+    else setTeamB(val);
+
+    // Reset match specific details if teams change
+    setSelectedMatchId("");
+    setResult("");
+    setMatchDate(undefined);
+  };
+
+  // Handle Selecting a Specific Match (Auto-fill)
+  const handleMatchSelect = (matchId: string) => {
+    setSelectedMatchId(matchId);
+
+    const match = relevantMatches.find(m => m.id === matchId)?.fullData;
+
+    if (match) {
+      setResult(match.matchResult);
+      setMatchDate(new Date(match.date_time.$date));
+
+      // Optional: Auto-set name
+      if (!name) setName(`${match.teamA} vs ${match.teamB}`);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    onConfirm({
+      name: name.trim() || "Untitled Match",
+      description: description.trim(),
+      teamA: teamA.trim(),
+      teamB: teamB.trim(),
+      matchResult: result.trim(),
+      matchDate: matchDate ? matchDate.toISOString() : undefined,
+    });
 
-    const send = () => {
-      onConfirm({
-        name: name.trim() || "Untitled Match",
-        description: description.trim(),
-        teamA: teamA.trim() || "Team A",
-        teamB: teamB.trim() || "Team B",
-        matchResult: result.trim(),
-        matchDate: matchDate ? matchDate.toISOString() : undefined,
-      });
-      // reset
-      setName("");
-      setDescription("");
-      setTeamA("");
-      setTeamB("");
-      setResult("");
-      setMatchDate(undefined);
-    };
-    send();
+    // Reset form
+    setLeague("");
+    setName("");
+    setDescription("");
+    setTeamA("");
+    setTeamB("");
+    setResult("");
+    setMatchDate(undefined);
+    onOpenChange(false);
   };
 
   return (
@@ -919,27 +1174,93 @@ function CreateProjectDialog({
         <DialogHeader>
           <DialogTitle>Create New Match Analysis</DialogTitle>
           <DialogDescription>
-            Enter the match details to start your analysis.
+            Select league and teams to find past matches, or enter details manually.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
-          <div className="space-y-4 py-4">
+          <div className="space-y-5 py-4">
+
+            {/* League & Teams Section */}
             <div className="space-y-2">
+              {/* League Select */}
+
+              <Label>League <span className="text-red-500">*</span></Label>
+              <SearchableSelect
+                value={league}
+                onChange={handleLeagueChange}
+                placeholder="Select league"
+                items={LEAGUES}
+              />
+
+            </div>
+
+            {/* Teams */}
+            <div className="grid grid-cols-7 gap-4 items-baseline-last justify-between">
+              {/* Team A */}
+              <div className="space-y-2 col-span-3">
+                <Label>Team A</Label>
+                <SearchableSelect
+                  disabled={!league}
+                  value={teamA}
+                  onChange={(val) => handleTeamChange(true, val)}
+                  placeholder="Select Team A"
+                  items={teamList}
+                />
+              </div>
+
+              <span className="col-span-1 font-mono text-center">VS</span>
+
+              {/* Team B */}
+              <div className="space-y-2 col-span-3">
+                <Label>Team B</Label>
+                <SearchableSelect
+                  disabled={!league}
+                  value={teamB}
+                  onChange={(val) => handleTeamChange(false, val)}
+                  placeholder="Select Team B"
+                  items={teamList}
+                />
+              </div>
+            </div>
+
+            {/* MATCH FINDER: Only shows if teams are selected and match exists */}
+            {relevantMatches.length > 0 && (
+              <div className="p-4 border rounded-lg bg-muted/20 space-y-2 animate-in fade-in zoom-in-95 duration-300">
+                <Label className="text-primary">Select a played match:</Label>
+
+                {/* Using the updated SearchableSelect */}
+                <SearchableSelect
+                  value={selectedMatchId}
+                  onChange={handleMatchSelect}
+                  placeholder="Select previous match..."
+                  items={relevantMatches}
+                />
+
+                <p className="text-[0.8rem] text-muted-foreground">
+                  Auto-fills result and date based on selection.
+                </p>
+              </div>
+            )}
+
+            <div className="border-t my-4"></div>
+
+            {/* Standard Inputs */}
+            {/* <div className="space-y-2">
               <Label htmlFor="name">
-                Title <span className="text-destructive-saturated">*</span>
+                Title <span className="text-red-500">*</span>
               </Label>
               <Input
                 spellCheck="false"
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Champions League Final 2024"
+                placeholder="e.g., El Clásico"
                 required
               />
-            </div>
+            </div> */}
 
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">Description <span className="opacity-50">(optional)</span></Label>
               <Textarea
                 spellCheck="false"
                 id="description"
@@ -948,36 +1269,6 @@ function CreateProjectDialog({
                 placeholder="Add notes or context about this match..."
                 className="min-h-[80px]"
               />
-            </div>
-
-            <div className="grid grid-cols-7 gap-4 items-baseline-last justify-items-center">
-              <div className="space-y-2 col-span-3">
-                <Label htmlFor="teamA">
-                  Team A <span className="text-destructive-saturated">*</span>
-                </Label>
-                <Input
-                  spellCheck="false"
-                  id="teamA"
-                  value={teamA}
-                  onChange={(e) => setTeamA(e.target.value)}
-                  placeholder="Home team"
-                  required
-                />
-              </div>
-              <span className="col-span-1 font-mono">VS</span>
-              <div className="space-y-2 col-span-3">
-                <Label htmlFor="teamB">
-                  Team B <span className="text-destructive-saturated">*</span>
-                </Label>
-                <Input
-                  spellCheck="false"
-                  id="teamB"
-                  value={teamB}
-                  onChange={(e) => setTeamB(e.target.value)}
-                  placeholder="Away team"
-                  required
-                />
-              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -990,17 +1281,21 @@ function CreateProjectDialog({
                   onChange={(e) => setResult(e.target.value)}
                   placeholder="e.g., 2-1"
                   required
+                // Optional: make readOnly if match selected to prevent tampering
+                // readOnly={!!selectedMatchId} 
                 />
               </div>
               <div className="space-y-2">
                 <Label>Match Date</Label>
-                <Popover>
+                <Popover modal={true}>
                   <PopoverTrigger asChild>
                     <Button
-                      size="lg"
+                      size="default"
                       variant="outline"
-                      className={`w-full justify-start text-left font-normal ${!matchDate ? "text-muted-foreground" : ""
-                        }`}
+                      className={cn(
+                        "w-full justify-start text-left font-normal h-9",
+                        !matchDate && "text-muted-foreground"
+                      )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
                       {matchDate ? (
@@ -1013,10 +1308,8 @@ function CreateProjectDialog({
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
                       mode="single"
-                      disabled={{ after: new Date() }}
                       selected={matchDate}
                       onSelect={(d) => setMatchDate(d ?? undefined)}
-                      captionLayout="dropdown"
                       initialFocus
                       required
                     />
