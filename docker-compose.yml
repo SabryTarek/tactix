@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    environment:
+      # Default to the bundled MongoDB service; override MONGO_DB_URI in
+      # backend/.env to point at MongoDB Atlas or any external instance instead.
+      MONGO_DB_URI: ${MONGO_DB_URI:-mongodb://mongo:27017/tactix}
+      PORT: 3000
+    env_file:
+      - path: ./backend/.env
+        required: false
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-4000}:3000"
+    environment:
+      # Reach the backend over the internal Docker network (server-side fetches).
+      API_URL: ${API_URL:-http://backend:3000}
+      PORT: 3000
+      NODE_ENV: production
+    env_file:
+      - path: ./frontend/.env
+        required: false
+    depends_on:
+      - backend
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  mongo-data:
