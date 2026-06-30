@@ -1,4 +1,4 @@
-# Tactix
+# Tactos
 
 AI-powered football match analysis platform. Tactical board editor, video analysis, and event tagging for football coaches and analysts.
 

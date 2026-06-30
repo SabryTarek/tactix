@@ -1,4 +1,4 @@
-# Tactix — Agent Context
+# Tactos — Agent Context
 
 ## Build & Dev
 

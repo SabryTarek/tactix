@@ -25,13 +25,13 @@ const syne = Syne({
 
 export const metadata: Metadata = {
   title: {
-    template: '%s - Tactix',
-    default: 'Tactix - Football Analysis Platform',
+    template: '%s - Tactos',
+    default: 'Tactos - Football Analysis Platform',
   },
   description:
-    'Advanced football analysis platform for coaches, analysts, and scouts. Visualize tactics, track player performance, and gain deep insights into match statistics with Tactix.',
+    'Advanced football analysis platform for coaches, analysts, and scouts. Visualize tactics, track player performance, and gain deep insights into match statistics with Tactos.',
   keywords: [
-    'Tactix',
+    'Tactos',
     'Football Analysis',
     'Soccer Analytics',
     'Match Statistics',
@@ -65,20 +65,20 @@ export const metadata: Metadata = {
       url: 'https://github.com/FadyEmad01',
     },
   ],
-  publisher: 'Tactix',
+  publisher: 'Tactos',
   metadataBase: new URL('https://tactix-front.vercel.app/'),
   openGraph: {
-    title: 'Tactix - Football Analysis Platform',
+    title: 'Tactos - Football Analysis Platform',
     description:
     'Advanced football analysis platform for coaches, analysts, and scouts. Visualize tactics, track player performance, and gain deep insights into match statistics.',
     url: 'https://tactix-front.vercel.app/',
-    siteName: 'Tactix',
+    siteName: 'Tactos',
     images: [
       {
         url: '/og-images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Tactix Dashboard Preview',
+        alt: 'Tactos Dashboard Preview',
       },
     ],
     locale: 'en_US',
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@TactixApp',
-    title: 'Tactix - Football Analysis Platform',
+    title: 'Tactos - Football Analysis Platform',
     description:
       'Advanced football analysis platform for coaches, analysts, and scouts. Visualize tactics and gain deep insights.',
     images: [
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
         url: '/og-images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Tactix Dashboard Preview',
+        alt: 'Tactos Dashboard Preview',
       },
     ],
   },
