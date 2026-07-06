@@ -1,7 +1,7 @@
 import AiChat from "@/components/ai/AiChat";
 
 export const metadata = {
-  title: "AI — Tactos",
+  title: "AI — Tactix",
 };
 
 export default function AiPage() {

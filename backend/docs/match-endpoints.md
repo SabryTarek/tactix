@@ -1,6 +1,6 @@
 # Match Endpoints Documentation
 
-This document provides comprehensive documentation for all match-related API endpoints in the Tactos Sports Analysis Application.
+This document provides comprehensive documentation for all match-related API endpoints in the Tactix Sports Analysis Application.
 
 ## Overview
 
@@ -80,7 +80,7 @@ When a match is created, the video upload process runs asynchronously in the bac
 **Features:**
 
 - Supports both video and image uploads
-- Configured folder: "tactos-match"
+- Configured folder: "tactix-match"
 - Video optimizations:
   - MP4 format
   - Auto quality ("good" setting)

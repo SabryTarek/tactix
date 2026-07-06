@@ -19,10 +19,10 @@ export default function Footer() {
                         </ul>
                     </div>
                     {/* <h6 className="absolute uppercase bottom-0 left-0  translate-y-[28%] sm:text-[162px] font-bold  text-[80px] text-black">
-                        Tactos
+                        Tactix
                     </h6> */}
                     {/* <img className='absolute bottom-0 left-0 md:left-8  translate-y-[1%] w-full md:w-1/2' src="/og-images/full-logo.svg" alt="" /> */}
-                    <Image width={0} height={0} className='absolute bottom-0 left-0 md:left-8  translate-y-[1%] w-full md:w-1/2' src="/og-images/full-logo.svg" alt="Tactos logo" />
+                    <Image width={0} height={0} className='absolute bottom-0 left-0 md:left-8  translate-y-[1%] w-full md:w-1/2' src="/og-images/full-logo.svg" alt="Tactix logo" />
                 </div>
             </div>
         </>

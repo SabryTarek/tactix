@@ -124,7 +124,7 @@ export const LogoAnimation = ({
                 />
             </motion.svg>
 
-            <span className="sr-only">Tactos Logo</span>
+            <span className="sr-only">Tactix Logo</span>
         </div>
     );
 };

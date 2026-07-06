@@ -1,4 +1,4 @@
-# Tactos
+# Tactix
 
 AI-powered football match analysis platform — tactical board editor, video analysis, event tagging, and an AI football analyst. Inspired by LongoMatch and Metrica Sports.
 
@@ -121,7 +121,7 @@ More detail in [`backend/docs/`](backend/docs/) — including `match-endpoints.m
 ## Project Structure
 
 ```
-tactos/
+tactix/
 ├── docker-compose.yml      # Runs frontend + backend + MongoDB together
 ├── backend/                # Express REST API (see backend/README.md)
 │   ├── src/
